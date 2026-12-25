@@ -1,0 +1,10 @@
+# Gizli bilgiler (API anahtarı, parola)
+.env
+
+# Python ortamı ve geçici dosyalar
+.venv/
+__pycache__/
+
+# Kişisel çalışma notları
+calisma/
+YOL_HARITASI.md
