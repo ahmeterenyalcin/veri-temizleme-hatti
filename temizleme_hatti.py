@@ -143,7 +143,7 @@ def yeni_arabalar():
         # Beygir gücü ve fiyatı bilinmiyor
         {"make": "mazda", "fuel-type": "diesel"},
         # Çok güçlü, çok pahalı ve markası veri setinde yok
-        {"make": "togg", "fuel-type": "gas", "horsepower": 400, "price": 90000},
+        {"make": "ferrari", "fuel-type": "gas", "horsepower": 400, "price": 90000},
     ], columns=SUTUNLAR)
 
 
@@ -271,10 +271,10 @@ def main():
     yeni = yeni_arabalar()
     yeni_temiz = hat.transform(yeni)
 
-    # 4. Temiz tabloları kaydet
+    # 4. Temiz tabloları kaydet (Türkçe Excel'de düzgün açılsın diye ; ve virgül kullandım)
     CIKTI_KLASORU.mkdir(exist_ok=True)
-    temiz.to_csv(CIKTI_KLASORU / "temiz_veri.csv", index=False, float_format="%.4f")
-    yeni_temiz.to_csv(CIKTI_KLASORU / "yeni_arabalar_temiz.csv", index=False, float_format="%.4f")
+    temiz.to_csv(CIKTI_KLASORU / "temiz_veri.csv", index=False, float_format="%.4f", sep=";", decimal=",")
+    yeni_temiz.to_csv(CIKTI_KLASORU / "yeni_arabalar_temiz.csv", index=False, float_format="%.4f", sep=";", decimal=",")
 
     # 5. Grafikleri çiz
     olceksiz = olceksiz_hali(hat, ham, sayisal)
