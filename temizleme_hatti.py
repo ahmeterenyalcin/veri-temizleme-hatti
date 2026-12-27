@@ -22,15 +22,15 @@ CIKTI_KLASORU = KLASOR / "outputs"
 VERI_URL = "https://archive.ics.uci.edu/ml/machine-learning-databases/autos/imports-85.data"
 
 # Bu sütunun aykırıları gerçek değer (çoğu dizel araba), o yüzden kırpmıyoruz
-KIRPILMAYAN = "compression-ratio"
+KIRPILMAYAN = "sikistirma_orani"
 
-# Dosyada başlık satırı yok, sütun adlarını UCI sayfasındaki sırayla yazdık
+# Dosyada başlık satırı yok, UCI sayfasındaki sırayla Türkçe adlar verdik
 SUTUNLAR = [
-    "symboling", "normalized-losses", "make", "fuel-type", "aspiration",
-    "num-of-doors", "body-style", "drive-wheels", "engine-location", "wheel-base",
-    "length", "width", "height", "curb-weight", "engine-type",
-    "num-of-cylinders", "engine-size", "fuel-system", "bore", "stroke",
-    "compression-ratio", "horsepower", "peak-rpm", "city-mpg", "highway-mpg", "price",
+    "risk_notu", "hasar_puani", "marka", "yakit", "besleme",
+    "kapi_sayisi", "kasa_tipi", "cekis", "motor_yeri", "dingil_mesafesi",
+    "uzunluk", "genislik", "yukseklik", "agirlik", "motor_tipi",
+    "silindir_sayisi", "motor_hacmi", "yakit_sistemi", "silindir_capi", "piston_kursu",
+    "sikistirma_orani", "beygir", "devir", "sehir_ici_mpg", "sehir_disi_mpg", "fiyat",
 ]
 
 
@@ -139,11 +139,11 @@ def yeni_arabalar():
     """Hattı denemek için uydurduğumuz 3 araba. Yazmadığımız özellikler boş kalır."""
     return pd.DataFrame([
         # Sıradan bir araba
-        {"make": "toyota", "fuel-type": "gas", "horsepower": 92, "price": 9500},
+        {"marka": "toyota", "yakit": "gas", "beygir": 92, "fiyat": 9500},
         # Beygir gücü ve fiyatı bilinmiyor
-        {"make": "mazda", "fuel-type": "diesel"},
+        {"marka": "mazda", "yakit": "diesel"},
         # Çok güçlü, çok pahalı ve markası veri setinde yok
-        {"make": "ferrari", "fuel-type": "gas", "horsepower": 400, "price": 90000},
+        {"marka": "ferrari", "yakit": "gas", "beygir": 400, "fiyat": 90000},
     ], columns=SUTUNLAR)
 
 
@@ -186,11 +186,11 @@ def yeni_araba_tablosu(yeni, hat, sayisal):
     """Yeni arabaların beygir gücünü ve fiyatını önce ve sonra olarak gösterir."""
     yeni_olceksiz = olceksiz_hali(hat, yeni, sayisal).round(2)
     return pd.DataFrame({
-        "Marka": yeni["make"],
-        "Gelen beygir": yeni["horsepower"],
-        "Temiz beygir": yeni_olceksiz["horsepower"],
-        "Gelen fiyat": yeni["price"],
-        "Temiz fiyat": yeni_olceksiz["price"],
+        "Marka": yeni["marka"],
+        "Gelen beygir": yeni["beygir"],
+        "Temiz beygir": yeni_olceksiz["beygir"],
+        "Gelen fiyat": yeni["fiyat"],
+        "Temiz fiyat": yeni_olceksiz["fiyat"],
     })
 
 
@@ -222,7 +222,7 @@ def rapor_yaz(ham, temiz, yeni, hat, sayisal):
     deneme = yeni_araba_tablosu(yeni, hat, sayisal)
 
     # Kırpmadığımız sütundaki aykırı arabaların kaçı dizel, kaçı benzinli?
-    yakit = ham[aykiri_once[KIRPILMAYAN]]["fuel-type"]
+    yakit = ham[aykiri_once[KIRPILMAYAN]]["yakit"]
     dizel = (yakit == "diesel").sum()
     benzinli = (yakit == "gas").sum()
 
@@ -278,9 +278,9 @@ def main():
 
     # 5. Grafikleri çiz
     olceksiz = olceksiz_hali(hat, ham, sayisal)
-    grafik_ciz(ham["price"], olceksiz["price"], "Fiyat (dolar)",
+    grafik_ciz(ham["fiyat"], olceksiz["fiyat"], "Fiyat (dolar)",
                "Fiyat: aykırı değerler sınıra çekildi", "dagilim_price.png")
-    grafik_ciz(ham["normalized-losses"], olceksiz["normalized-losses"], "Hasar puanı (normalized-losses)",
+    grafik_ciz(ham["hasar_puani"], olceksiz["hasar_puani"], "Hasar puanı",
                "Hasar puanı: boşlar medyanla dolduruldu", "dagilim_normalized_losses.png")
 
     # 6. Raporu yaz, özeti ekranda göster
